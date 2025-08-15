@@ -1,0 +1,15 @@
+import json
+
+
+def save(filename, data):
+    with open(filename, "w") as file:
+        json.dump(data, file, indent=2)
+
+
+def load(filename):
+    try:
+        with open(filename, "r") as file:
+            data = json.load(file)
+            return data
+    except FileNotFoundError as e:
+        print("File not found", e)
